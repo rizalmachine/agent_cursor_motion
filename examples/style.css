@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f2f3e8; background: #171d1b; }
+body { margin: 0; }
+main { max-width: 850px; margin: auto; padding: clamp(20px, 6vw, 64px); }
+.controls, .desk-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.eyebrow { color: #b1c4b7; font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-size: clamp(28px, 5vw, 46px); margin: 0 0 14px; }
+h2 { font-size: clamp(25px, 4vw, 38px); margin: 0; }
+button { padding: 10px 14px; border-radius: 6px; border: 1px solid #95aa91; background: #d6ee86; color: #171d1b; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.desk { position: relative; isolation: isolate; padding: clamp(16px, 5vw, 36px); }
+.shell { position: absolute; inset: 0; z-index: -1; border: 1px solid #596e60; border-radius: 14px; background: linear-gradient(140deg, #25362c, #202826 65%); }
+.status { font-size: 13px; color: #d6ee86; }
+.chart { margin-top: 20px; }
+.chart svg { display: block; width: 100%; height: min(28vw, 160px); overflow: visible; }
+.insight { margin: 20px 0; color: #dce8db; line-height: 1.5; }
+.dock { display: flex; gap: 8px; align-items: center; width: fit-content; border: 1px solid #718665; border-radius: 7px; padding: 5px 10px; font-size: 13px; }
+.dock.arrived { animation: pulse .6s ease-out; }
+@keyframes pulse { 50% { box-shadow: 0 0 24px #d6ee8680; } }
+[hidden] { display: none !important; }
+[data-pending] { visibility: hidden; }
+#layer { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.cursor, .selection, .cursor-label { position: absolute; inset: 0 auto auto 0; }
+.cursor { width: 20px; height: 24px; }
+.cursor svg { display: block; fill: var(--tone); stroke: #18211c; }
+.selection { border: 1px dashed var(--tone); }
+.cursor-label { width: max-content; max-width: min(210px, 58vw); padding: 4px 8px; border: 1px solid #778779; border-inline-start: 2px solid var(--tone); border-radius: 3px 7px 7px 3px; background: #1a201f; font-size: 11px; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .dock.arrived { animation: none; } }

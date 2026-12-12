@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build replay · Signal Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="controls">
+      <div><p class="eyebrow">Cursor Motion Agent</p><h1>Build replay</h1></div>
+      <div class="buttons" id="controls" hidden>
+        <button id="play" type="button">Play build</button>
+        <button id="finish" type="button" hidden>Finish</button>
+      </div>
+    </header>
+    <section class="desk" aria-labelledby="desk-title">
+      <div class="shell" data-cue="shell" aria-hidden="true"></div>
+      <header class="desk-header">
+        <h2 id="desk-title" data-cue="title">Signal Desk</h2>
+        <span class="status" data-cue="status">Demo data</span>
+      </header>
+      <section class="chart" aria-label="Delivery trend">
+        <p class="eyebrow" data-cue="chart-label">Delivery trend · This week</p>
+        <svg viewBox="0 0 480 160" role="img" aria-label="Deliveries trend upward from Monday to Sunday">
+          <path data-cue="grid" d="M5 35H475M5 80H475M5 125H475" fill="none" stroke="#415349"/>
+          <path data-cue="series" d="M5 136 85 114 160 122 240 91 320 99 400 53 475 25" fill="none" stroke="#a8e6cb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </section>
+      <p class="insight" data-cue="insight">Deliveries increased in the second half of the week.</p>
+      <div class="dock" id="dock" data-cue="dock">
+        <svg id="dock-glyph" viewBox="0 0 20 24" width="22" height="26" aria-hidden="true"><path d="M2 2v18l5-5 3 7 3-1-3-7h7z" fill="#d6ee86"/></svg>
+        Build complete
+      </div>
+    </section>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+  <div id="layer" aria-hidden="true" hidden></div>
+  <script type="module" src="replay.mjs"></script>
+</body>
+</html>
